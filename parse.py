@@ -286,9 +286,9 @@ def strf_date_convert(x, _, type):
     elif is_date:
         return dt.date()
     elif is_time:
-        return dt.time()
-    else:
         raise ValueError("Datetime not a date nor a time?")
+    else:
+        return dt.time()
 
 
 # ref: https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes
