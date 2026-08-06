@@ -486,20 +486,6 @@ class Parser(object):
     def format(self):
         return self._format
 
-    def parse(self, string, evaluate_result=True):
-        """Match my format to the string exactly.
-
-        Return a Result or Match instance or None if there's no match.
-        """
-        m = self._match_re.match(string)
-        if m is None:
-            return None
-
-        if evaluate_result:
-            return self.evaluate_result(m)
-        else:
-            return Match(self, m)
-
     def search(self, string, pos=0, endpos=None, evaluate_result=True):
         """Search the string for my format.
 
@@ -615,29 +601,6 @@ class Parser(object):
                 # just some text to match
                 e.append(REGEX_SAFETY.sub(self._regex_replace, part))
         return "".join(e)
-
-    def _to_group_name(self, field):
-        # return a version of field which can be used as capture group, even
-        # though it might contain '.'
-        group = field.replace(".", "_").replace("[", "_").replace("]", "_").replace("-", "_")
-
-        # make sure we don't collide ("a.b" colliding with "a_b")
-        n = 1
-        while group in self._group_to_name_map:
-            n += 1
-            if "." in field:
-                group = field.replace(".", "_" * n)
-            elif "_" in field:
-                group = field.replace("_", "_" * n)
-            elif "-" in field:
-                group = field.replace("-", "_" * n)
-            else:
-                raise KeyError("duplicated group name %r" % (field,))
-
-        # save off the mapping
-        self._group_to_name_map[group] = field
-        self._name_to_group_map[field] = group
-        return group
 
     def _handle_field(self, field):
         # first: lose the braces
