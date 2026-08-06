@@ -572,7 +572,6 @@ class Parser(object):
         for n in self._fixed_fields:
             if n in self._type_conversions:
                 fixed_fields[n] = self._type_conversions[n](fixed_fields[n], m)
-        fixed_fields = tuple(fixed_fields[n] for n in self._fixed_fields)
 
         # grab the named fields, converting where requested
         groupdict = m.groupdict()
@@ -580,7 +579,6 @@ class Parser(object):
         name_map = {}
         for k in self._named_fields:
             korig = self._group_to_name_map[k]
-            name_map[korig] = k
             if k in self._type_conversions:
                 value = self._type_conversions[k](groupdict[k], m)
             else:
