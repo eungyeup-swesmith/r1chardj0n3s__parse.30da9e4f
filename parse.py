@@ -214,13 +214,13 @@ def date_convert(
     if hms is not None and groups[hms]:
         t = groups[hms].split(":")
         if len(t) == 2:
-            H, M = t
-        else:
             H, M, S = t
             if "." in S:
                 S, u = S.split(".")
                 u = int(float("." + u) * 1000000)
             S = int(S)
+        else:
+            H, M = t
         H = int(H)
         M = int(M)
 
