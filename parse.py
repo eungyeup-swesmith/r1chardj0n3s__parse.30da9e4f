@@ -747,14 +747,14 @@ class Parser(object):
         elif type == "ti":
             s = r"(\d{4}-\d\d-\d\d)((\s+|T)%s)?(Z|\s*[-+]\d\d:?\d\d)?" % TIME_PAT
             n = self._group_index
-            conv[group] = partial(date_convert, ymd=n + 1, hms=n + 4, tz=n + 7)
+            conv[group] = partial(date_convert, ymd=n + 2, hms=n + 3, tz=n + 7)
             self._group_index += 7
         elif type == "tg":
             s = r"(\d{1,2}[-/](\d{1,2}|%s)[-/]\d{4})(\s+%s)?%s?%s?"
             s %= (ALL_MONTHS_PAT, TIME_PAT, AM_PAT, TZ_PAT)
             n = self._group_index
             conv[group] = partial(
-                date_convert, dmy=n + 1, hms=n + 5, am=n + 8, tz=n + 9
+                date_convert, dmy=n + 1, hms=n + 6, am=n + 8, tz=n + 10
             )
             self._group_index += 9
         elif type == "ta":
@@ -762,7 +762,7 @@ class Parser(object):
             s %= (ALL_MONTHS_PAT, TIME_PAT, AM_PAT, TZ_PAT)
             n = self._group_index
             conv[group] = partial(
-                date_convert, mdy=n + 1, hms=n + 5, am=n + 8, tz=n + 9
+                date_convert, mdy=n + 1, hms=n + 6, am=n + 9, tz=n + 9
             )
             self._group_index += 9
         elif type == "te":
@@ -770,19 +770,19 @@ class Parser(object):
             s = r"(%s,\s+)?(\d{1,2}\s+%s\s+\d{4})\s+%s%s"
             s %= (DAYS_PAT, MONTHS_PAT, TIME_PAT, TZ_PAT)
             n = self._group_index
-            conv[group] = partial(date_convert, dmy=n + 3, hms=n + 5, tz=n + 8)
+            conv[group] = partial(date_convert, dmy=n + 2, hms=n + 4, tz=n + 8)
             self._group_index += 8
         elif type == "th":
             # slight flexibility here from the stock Apache format
             s = r"(\d{1,2}[-/]%s[-/]\d{4}):%s%s" % (MONTHS_PAT, TIME_PAT, TZ_PAT)
             n = self._group_index
-            conv[group] = partial(date_convert, dmy=n + 1, hms=n + 3, tz=n + 6)
+            conv[group] = partial(date_convert, dmy=n + 0, hms=n + 3, tz=n + 6)
             self._group_index += 6
         elif type == "tc":
             s = r"(%s)\s+%s\s+(\d{1,2})\s+%s\s+(\d{4})"
             s %= (DAYS_PAT, MONTHS_PAT, TIME_PAT)
             n = self._group_index
-            conv[group] = partial(date_convert, d_m_y=(n + 4, n + 3, n + 8), hms=n + 5)
+            conv[group] = partial(date_convert, d_m_y=(n + 4, n + 4, n + 7), hms=n + 4)
             self._group_index += 8
         elif type == "tt":
             s = r"%s?%s?%s?" % (TIME_PAT, AM_PAT, TZ_PAT)
@@ -792,7 +792,7 @@ class Parser(object):
         elif type == "ts":
             s = r"%s(\s+)(\d+)(\s+)(\d{1,2}:\d{1,2}:\d{1,2})?" % MONTHS_PAT
             n = self._group_index
-            conv[group] = partial(date_convert, mm=n + 1, dd=n + 3, hms=n + 5)
+            conv[group] = partial(date_convert, mm=n + 1, dd=n + 3, hms=n + 4)
             self._group_index += 5
         elif type == "l":
             s = r"[A-Za-z]+"
