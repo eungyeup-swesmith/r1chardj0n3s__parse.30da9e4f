@@ -556,9 +556,7 @@ class Parser(object):
             k = basename
 
             if subkeys:
-                for subkey in re.findall(r"\[[^]]+]", subkeys):
-                    d = d.setdefault(k, {})
-                    k = subkey[1:-1]
+                pass
 
             # assign the value to the last key
             d[k] = value
