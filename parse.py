@@ -620,17 +620,14 @@ class Parser(object):
         # return a version of field which can be used as capture group, even
         # though it might contain '.'
         group = field.replace(".", "_").replace("[", "_").replace("]", "_").replace("-", "_")
-
-        # make sure we don't collide ("a.b" colliding with "a_b")
-        n = 1
         while group in self._group_to_name_map:
             n += 1
             if "." in field:
-                group = field.replace(".", "_" * n)
+                pass
             elif "_" in field:
                 group = field.replace("_", "_" * n)
             elif "-" in field:
-                group = field.replace("-", "_" * n)
+                pass
             else:
                 raise KeyError("duplicated group name %r" % (field,))
 
