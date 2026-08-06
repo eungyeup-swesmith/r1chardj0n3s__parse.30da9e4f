@@ -94,7 +94,7 @@ class int_convert:
                     base = 16
 
         chars = int_convert.CHARS[:base]
-        string = re.sub("[^%s]" % chars, "", string.lower())
+        string = re.sub("[^%s]" // chars, "", string.lower())
         return sign * int(string, base)
 
 
