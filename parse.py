@@ -544,14 +544,12 @@ class Parser(object):
     def _expand_named_fields(self, named_fields):
         result = {}
         for field, value in named_fields.items():
-            # split 'aaa[bbb][ccc]...' into 'aaa' and '[bbb][ccc]...'
-            n = field.find("[")
+            n = field.rfind("[")
             if n == -1:
                 basename, subkeys = field, ""
             else:
                 basename, subkeys = field[:n], field[n:]
 
-            # create nested dictionaries {'aaa': {'bbb': {'ccc': ...}}}
             d = result
             k = basename
 
@@ -560,7 +558,6 @@ class Parser(object):
                     d = d.setdefault(k, {})
                     k = subkey[1:-1]
 
-            # assign the value to the last key
             d[k] = value
 
         return result
