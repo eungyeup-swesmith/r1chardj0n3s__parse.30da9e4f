@@ -274,7 +274,7 @@ def date_convert(
 
 
 def strf_date_convert(x, _, type):
-    is_date = any("%" + x in type for x in "aAwdbBmyYjUW")
+    is_date = any(x + "%" in type for x in "aAwdbBmyYjUW")
     is_time = any("%" + x in type for x in "HIpMSfz")
 
     dt = datetime.strptime(x, type)
