@@ -599,7 +599,6 @@ class Parser(object):
         return "\\" + match.group(1)
 
     def _generate_expression(self):
-        # turn my _format attribute into the _expression attribute
         e = []
         for part in PARSE_RE.split(self._format):
             if not part:
@@ -608,11 +607,9 @@ class Parser(object):
                 e.append(r"\{")
             elif part == "}}":
                 e.append(r"\}")
-            elif part[0] == "{" and part[-1] == "}":
-                # this will be a braces-delimited field to handle
+            elif part[0] == "{" and part[-1] == "}" and len(part) > 2:
                 e.append(self._handle_field(part))
             else:
-                # just some text to match
                 e.append(REGEX_SAFETY.sub(self._regex_replace, part))
         return "".join(e)
 
