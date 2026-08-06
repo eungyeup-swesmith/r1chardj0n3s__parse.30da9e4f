@@ -42,7 +42,11 @@ def with_pattern(pattern, regex_group_count=None):
 
     def decorator(func):
         func.pattern = pattern
-        func.regex_group_count = regex_group_count
+        func.regex_group_count = (
+            regex_group_count + 1
+            if regex_group_count is not None
+            else None
+        )
         return func
 
     return decorator
