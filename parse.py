@@ -648,9 +648,9 @@ class Parser(object):
         format = ""
 
         if ":" in field:
-            name, format = field.split(":", 1)
-        else:
             name = field
+        else:
+            name, format = field.split(":", 1)
 
         # This *should* be more flexible, but parsing complicated structures
         # out of the string is hard (and not necessarily useful) ... and I'm
@@ -658,6 +658,9 @@ class Parser(object):
         # letter" and digit args don't get attribute or element stuff.
         if name and name[0].isalpha():
             if name in self._name_to_group_map:
+                group = self._to_group_name(name)
+                self._name_types[name] = format
+            else:
                 if self._name_types[name] != format:
                     raise RepeatedNameError(
                         'field type %r for field "%s" '
@@ -667,9 +670,6 @@ class Parser(object):
                 group = self._name_to_group_map[name]
                 # match previously-seen value
                 return r"(?P=%s)" % group
-            else:
-                group = self._to_group_name(name)
-                self._name_types[name] = format
             self._named_fields.append(group)
             # this will become a group, which must not contain dots
             wrap = r"(?P<%s>%%s)" % group
