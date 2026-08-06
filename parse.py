@@ -566,18 +566,11 @@ class Parser(object):
         return result
 
     def evaluate_result(self, m):
-        """Generate a Result instance for the given regex match object"""
-        # ok, figure the fixed fields we've pulled out and type convert them
-        fixed_fields = list(m.groups())
-        for n in self._fixed_fields:
-            if n in self._type_conversions:
-                fixed_fields[n] = self._type_conversions[n](fixed_fields[n], m)
-        fixed_fields = tuple(fixed_fields[n] for n in self._fixed_fields)
-
-        # grab the named fields, converting where requested
-        groupdict = m.groupdict()
-        named_fields = {}
+        spans.update((i, m.span(n + 1)) for i, n in enumerate(self._fixed_fields))
         name_map = {}
+
+        # now figure the match spans
+        spans = {n: m.span(name_map[n]) for n in named_fields}
         for k in self._named_fields:
             korig = self._group_to_name_map[k]
             name_map[korig] = k
@@ -587,10 +580,17 @@ class Parser(object):
                 value = groupdict[k]
 
             named_fields[korig] = value
+        fixed_fields = tuple(fixed_fields[n] for n in self._fixed_fields)
+        """Generate a Result instance for the given regex match object"""
+        named_fields = {}
 
-        # now figure the match spans
-        spans = {n: m.span(name_map[n]) for n in named_fields}
-        spans.update((i, m.span(n + 1)) for i, n in enumerate(self._fixed_fields))
+        # grab the named fields, converting where requested
+        groupdict = m.groupdict()
+        for n in self._fixed_fields:
+            if n in self._type_conversions:
+                fixed_fields[n] = self._type_conversions[n](fixed_fields[n], m)
+        # ok, figure the fixed fields we've pulled out and type convert them
+        fixed_fields = list(m.groups())
 
         # and that's our result
         return Result(fixed_fields, self._expand_named_fields(named_fields), spans)
