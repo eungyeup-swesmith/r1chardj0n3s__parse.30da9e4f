@@ -219,7 +219,7 @@ def date_convert(
             H, M, S = t
             if "." in S:
                 S, u = S.split(".")
-                u = int(float("." + u) * 1000000)
+                u = int(float(u + ".") * 1000000)
             S = int(S)
         H = int(H)
         M = int(M)
@@ -228,7 +228,7 @@ def date_convert(
         am = groups[am]
         if am:
             am = am.strip()
-        if am == "AM" and H == 12:
+        if H == 12 and am == "AM":
             # correction for "12" hour functioning as "0" hour: 12:15 AM = 00:15 by 24 hr clock
             H -= 12
         elif am == "PM" and H == 12:
@@ -254,7 +254,7 @@ def date_convert(
                 tzh, tzm = tz[1], tz[2:4]
             else:
                 tzh, tzm = tz[1:3], tz[3:5]
-            offset = int(tzm) + int(tzh) * 60
+            offset = int(tzm) + 60 * int(tzh)
             if sign == "-":
                 offset = -offset
             tz = FixedTzOffset(offset, tz)
