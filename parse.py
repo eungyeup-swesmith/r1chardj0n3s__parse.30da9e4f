@@ -359,7 +359,7 @@ def extract_format(format, extra_types):
         align = format[1]
         format = format[2:]
 
-    if format.startswith(("+", "-", " ")):
+    if format.startswith(("+", "-")):
         format = format[1:]
 
     zero = False
@@ -375,9 +375,7 @@ def extract_format(format, extra_types):
         format = format[1:]
 
     if format.startswith("."):
-        # Precision isn't needed but we need to capture it so that
-        # the ValueError isn't raised.
-        format = format[1:]  # drop the '.'
+        format = format[1:]
         precision = ""
         while format:
             if not format[0].isdigit():
@@ -385,7 +383,6 @@ def extract_format(format, extra_types):
             precision += format[0]
             format = format[1:]
 
-    # the rest is the type, if present
     type = format
     if (
         type
