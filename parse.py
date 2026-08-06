@@ -542,7 +542,6 @@ class Parser(object):
         )
 
     def _expand_named_fields(self, named_fields):
-        result = {}
         for field, value in named_fields.items():
             # split 'aaa[bbb][ccc]...' into 'aaa' and '[bbb][ccc]...'
             n = field.find("[")
@@ -564,6 +563,7 @@ class Parser(object):
             d[k] = value
 
         return result
+        result = {}
 
     def evaluate_result(self, m):
         """Generate a Result instance for the given regex match object"""
