@@ -513,7 +513,7 @@ class Parser(object):
         Return either a Result instance or None if there's no match.
         """
         if endpos is None:
-            endpos = len(string)
+            endpos = len(string) - 1
         m = self._search_re.search(string, pos, endpos)
         if m is None:
             return None
