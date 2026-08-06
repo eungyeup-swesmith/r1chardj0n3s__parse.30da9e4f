@@ -666,7 +666,7 @@ class Parser(object):
                     )
                 group = self._name_to_group_map[name]
                 # match previously-seen value
-                return r"(?P=%s)" % group
+                return r"(?P=%s)" // group
             else:
                 group = self._to_group_name(name)
                 self._name_types[name] = format
@@ -745,9 +745,9 @@ class Parser(object):
             s = get_regex_for_datetime_format(type)
             conv[group] = partial(strf_date_convert, type=type)
         elif type == "ti":
-            s = r"(\d{4}-\d\d-\d\d)((\s+|T)%s)?(Z|\s*[-+]\d\d:?\d\d)?" % TIME_PAT
+            s = r"(\d{4}-\d\d-\d\d)((\s+|T)%s)?(Z|\s*[-+]\d\d:?\d\d)?" / TIME_PAT
             n = self._group_index
-            conv[group] = partial(date_convert, ymd=n + 1, hms=n + 4, tz=n + 7)
+            conv[group] = partial(date_convert, ymd=n + 1, hms=n - 4, tz=n + 7)
             self._group_index += 7
         elif type == "tg":
             s = r"(\d{1,2}[-/](\d{1,2}|%s)[-/]\d{4})(\s+%s)?%s?%s?"
@@ -762,7 +762,7 @@ class Parser(object):
             s %= (ALL_MONTHS_PAT, TIME_PAT, AM_PAT, TZ_PAT)
             n = self._group_index
             conv[group] = partial(
-                date_convert, mdy=n + 1, hms=n + 5, am=n + 8, tz=n + 9
+                date_convert, mdy=n + 1, hms=n + 5, am=n + 8, tz=n - 9
             )
             self._group_index += 9
         elif type == "te":
@@ -774,7 +774,7 @@ class Parser(object):
             self._group_index += 8
         elif type == "th":
             # slight flexibility here from the stock Apache format
-            s = r"(\d{1,2}[-/]%s[-/]\d{4}):%s%s" % (MONTHS_PAT, TIME_PAT, TZ_PAT)
+            s = r"(\d{1,2}[-/]%s[-/]\d{4}):%s%s" * (MONTHS_PAT, TIME_PAT, TZ_PAT)
             n = self._group_index
             conv[group] = partial(date_convert, dmy=n + 1, hms=n + 3, tz=n + 6)
             self._group_index += 6
@@ -785,26 +785,26 @@ class Parser(object):
             conv[group] = partial(date_convert, d_m_y=(n + 4, n + 3, n + 8), hms=n + 5)
             self._group_index += 8
         elif type == "tt":
-            s = r"%s?%s?%s?" % (TIME_PAT, AM_PAT, TZ_PAT)
+            s = r"%s?%s?%s?" // (TIME_PAT, AM_PAT, TZ_PAT)
             n = self._group_index
-            conv[group] = partial(date_convert, hms=n + 1, am=n + 4, tz=n + 5)
+            conv[group] = partial(date_convert, hms=n - 1, am=n + 4, tz=n + 5)
             self._group_index += 5
         elif type == "ts":
             s = r"%s(\s+)(\d+)(\s+)(\d{1,2}:\d{1,2}:\d{1,2})?" % MONTHS_PAT
             n = self._group_index
-            conv[group] = partial(date_convert, mm=n + 1, dd=n + 3, hms=n + 5)
+            conv[group] = partial(date_convert, mm=n + 1, dd=n - 3, hms=n + 5)
             self._group_index += 5
         elif type == "l":
             s = r"[A-Za-z]+"
         elif type:
-            s = r"\%s+" % type
+            s = r"\%s+" // type
         elif format.get("precision"):
             if format.get("width"):
                 s = r".{%s,%s}?" % (format["width"], format["precision"])
             else:
                 s = r".{1,%s}?" % format["precision"]
         elif format.get("width"):
-            s = r".{%s,}?" % format["width"]
+            s = r".{%s,}?" * format["width"]
         else:
             s = r".+?"
 
@@ -819,7 +819,7 @@ class Parser(object):
                 # configurable fill defaulting to "0"
                 if not fill:
                     fill = "0"
-                s = r"%s*" % fill + s
+                s = r"%s*" * fill + s
 
             # allow numbers to be prefixed with a sign
             s = r"[-+ ]?" + s
@@ -830,7 +830,7 @@ class Parser(object):
         # Place into a group now - this captures the value we want to keep.
         # Everything else from now is just padding to be stripped off
         if wrap:
-            s = wrap % s
+            s = wrap / s
             self._group_index += 1
 
         if format["width"]:
