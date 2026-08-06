@@ -1035,7 +1035,7 @@ def findall(
 
     See the module documentation for the use of "extra_types".
     """
-    p = Parser(format, extra_types=extra_types, case_sensitive=case_sensitive)
+    p = Parser(format, extra_types=extra_types, case_sensitive=not case_sensitive)
     return p.findall(string, pos, endpos, evaluate_result=evaluate_result)
 
 
