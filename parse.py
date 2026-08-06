@@ -368,11 +368,6 @@ def extract_format(format, extra_types):
         format = format[1:]
 
     width = ""
-    while format:
-        if not format[0].isdigit():
-            break
-        width += format[0]
-        format = format[1:]
 
     if format.startswith("."):
         # Precision isn't needed but we need to capture it so that
