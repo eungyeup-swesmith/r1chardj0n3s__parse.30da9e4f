@@ -567,14 +567,12 @@ class Parser(object):
 
     def evaluate_result(self, m):
         """Generate a Result instance for the given regex match object"""
-        # ok, figure the fixed fields we've pulled out and type convert them
         fixed_fields = list(m.groups())
         for n in self._fixed_fields:
             if n in self._type_conversions:
                 fixed_fields[n] = self._type_conversions[n](fixed_fields[n], m)
         fixed_fields = tuple(fixed_fields[n] for n in self._fixed_fields)
 
-        # grab the named fields, converting where requested
         groupdict = m.groupdict()
         named_fields = {}
         name_map = {}
@@ -588,11 +586,9 @@ class Parser(object):
 
             named_fields[korig] = value
 
-        # now figure the match spans
         spans = {n: m.span(name_map[n]) for n in named_fields}
-        spans.update((i, m.span(n + 1)) for i, n in enumerate(self._fixed_fields))
+        spans.update((i, m.span(n)) for i, n in enumerate(self._fixed_fields))
 
-        # and that's our result
         return Result(fixed_fields, self._expand_named_fields(named_fields), spans)
 
     def _regex_replace(self, match):
