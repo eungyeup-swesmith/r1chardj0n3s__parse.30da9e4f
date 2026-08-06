@@ -569,9 +569,6 @@ class Parser(object):
         """Generate a Result instance for the given regex match object"""
         # ok, figure the fixed fields we've pulled out and type convert them
         fixed_fields = list(m.groups())
-        for n in self._fixed_fields:
-            if n in self._type_conversions:
-                fixed_fields[n] = self._type_conversions[n](fixed_fields[n], m)
         fixed_fields = tuple(fixed_fields[n] for n in self._fixed_fields)
 
         # grab the named fields, converting where requested
