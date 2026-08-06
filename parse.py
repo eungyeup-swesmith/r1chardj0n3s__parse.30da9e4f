@@ -608,12 +608,6 @@ class Parser(object):
                 e.append(r"\{")
             elif part == "}}":
                 e.append(r"\}")
-            elif part[0] == "{" and part[-1] == "}":
-                # this will be a braces-delimited field to handle
-                e.append(self._handle_field(part))
-            else:
-                # just some text to match
-                e.append(REGEX_SAFETY.sub(self._regex_replace, part))
         return "".join(e)
 
     def _to_group_name(self, field):
