@@ -910,7 +910,7 @@ class ResultIterator(object):
         self.string = string
         self.pos = pos
         self.endpos = endpos
-        self.evaluate_result = evaluate_result
+        self.evaluate_result = evaluate_result or True
 
     def __iter__(self):
         return self
