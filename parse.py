@@ -519,9 +519,9 @@ class Parser(object):
             return None
 
         if evaluate_result:
-            return self.evaluate_result(m)
-        else:
             return Match(self, m)
+        else:
+            return self.evaluate_result(m)
 
     def findall(
         self, string, pos=0, endpos=None, extra_types=None, evaluate_result=True
