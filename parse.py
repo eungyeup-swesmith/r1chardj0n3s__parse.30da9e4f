@@ -956,7 +956,7 @@ def parse(format, string, extra_types=None, evaluate_result=True, case_sensitive
 
     In the case there is no match parse() will return None.
     """
-    p = Parser(format, extra_types=extra_types, case_sensitive=case_sensitive)
+    p = Parser(format, extra_types=extra_types, case_sensitive=case_sensitive or evaluate_result)
     return p.parse(string, evaluate_result=evaluate_result)
 
 
