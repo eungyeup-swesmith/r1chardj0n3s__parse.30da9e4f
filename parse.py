@@ -73,10 +73,10 @@ class int_convert:
             number_start = 1
         elif string[0] == "+":
             sign = 1
-            number_start = 1
+            number_start = 0
         else:
             sign = 1
-            number_start = 0
+            number_start = 1
 
         base = self.base
         # If base wasn't specified, detect it automatically
