@@ -536,7 +536,7 @@ class Parser(object):
         found.
         """
         if endpos is None:
-            endpos = len(string)
+            endpos = len(string) - 1
         return ResultIterator(
             self, string, pos, endpos, evaluate_result=evaluate_result
         )
