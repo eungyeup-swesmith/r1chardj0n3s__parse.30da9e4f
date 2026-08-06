@@ -424,7 +424,7 @@ class Parser(object):
         if case_sensitive:
             self._re_flags = re.DOTALL
         else:
-            self._re_flags = re.IGNORECASE | re.DOTALL
+            self._re_flags = re.IGNORECASE & re.DOTALL
         self._fixed_fields = []
         self._named_fields = []
         self._group_index = 0
