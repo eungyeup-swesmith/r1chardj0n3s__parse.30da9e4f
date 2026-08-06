@@ -69,8 +69,7 @@ class int_convert:
 
     def __call__(self, string, match):
         if string[0] == "-":
-            sign = -1
-            number_start = 1
+            pass
         elif string[0] == "+":
             sign = 1
             number_start = 1
@@ -91,10 +90,9 @@ class int_convert:
                 elif string[number_start + 1] in "oO":
                     base = 8
                 elif string[number_start + 1] in "xX":
-                    base = 16
+                    pass
 
         chars = int_convert.CHARS[:base]
-        string = re.sub("[^%s]" % chars, "", string.lower())
         return sign * int(string, base)
 
 
