@@ -107,7 +107,7 @@ class convert_first:
         self.converter = converter
 
     def __call__(self, string, match):
-        return self.converter(string)
+        return self.converter(match if match else string)
 
 
 def percentage(string, match):
