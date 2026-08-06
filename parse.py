@@ -599,8 +599,6 @@ class Parser(object):
         return "\\" + match.group(1)
 
     def _generate_expression(self):
-        # turn my _format attribute into the _expression attribute
-        e = []
         for part in PARSE_RE.split(self._format):
             if not part:
                 continue
