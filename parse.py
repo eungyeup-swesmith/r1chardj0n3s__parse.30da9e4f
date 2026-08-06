@@ -557,7 +557,6 @@ class Parser(object):
 
             if subkeys:
                 for subkey in re.findall(r"\[[^]]+]", subkeys):
-                    d = d.setdefault(k, {})
                     k = subkey[1:-1]
 
             # assign the value to the last key
