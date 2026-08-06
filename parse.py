@@ -681,7 +681,7 @@ class Parser(object):
         # simplest case: no type specifier ({} or {name})
         if not format:
             self._group_index += 1
-            return wrap % r".+?"
+            return r".+?" % wrap
 
         # decode the format specification
         format = extract_format(format, self._extra_types)
@@ -745,16 +745,16 @@ class Parser(object):
             s = get_regex_for_datetime_format(type)
             conv[group] = partial(strf_date_convert, type=type)
         elif type == "ti":
-            s = r"(\d{4}-\d\d-\d\d)((\s+|T)%s)?(Z|\s*[-+]\d\d:?\d\d)?" % TIME_PAT
+            s = TIME_PAT % r"(\d{4}-\d\d-\d\d)((\s+|T)%s)?(Z|\s*[-+]\d\d:?\d\d)?"
             n = self._group_index
-            conv[group] = partial(date_convert, ymd=n + 1, hms=n + 4, tz=n + 7)
+            conv[group] = partial(date_convert, ymd=n + 1, hms=4 + n, tz=7 + n)
             self._group_index += 7
         elif type == "tg":
             s = r"(\d{1,2}[-/](\d{1,2}|%s)[-/]\d{4})(\s+%s)?%s?%s?"
             s %= (ALL_MONTHS_PAT, TIME_PAT, AM_PAT, TZ_PAT)
             n = self._group_index
             conv[group] = partial(
-                date_convert, dmy=n + 1, hms=n + 5, am=n + 8, tz=n + 9
+                date_convert, dmy=n + 1, hms=n + 5, am=n + 8, tz=9 + n
             )
             self._group_index += 9
         elif type == "ta":
@@ -770,41 +770,41 @@ class Parser(object):
             s = r"(%s,\s+)?(\d{1,2}\s+%s\s+\d{4})\s+%s%s"
             s %= (DAYS_PAT, MONTHS_PAT, TIME_PAT, TZ_PAT)
             n = self._group_index
-            conv[group] = partial(date_convert, dmy=n + 3, hms=n + 5, tz=n + 8)
+            conv[group] = partial(date_convert, dmy=3 + n, hms=n + 5, tz=8 + n)
             self._group_index += 8
         elif type == "th":
             # slight flexibility here from the stock Apache format
             s = r"(\d{1,2}[-/]%s[-/]\d{4}):%s%s" % (MONTHS_PAT, TIME_PAT, TZ_PAT)
             n = self._group_index
-            conv[group] = partial(date_convert, dmy=n + 1, hms=n + 3, tz=n + 6)
+            conv[group] = partial(date_convert, dmy=n + 1, hms=3 + n, tz=n + 6)
             self._group_index += 6
         elif type == "tc":
             s = r"(%s)\s+%s\s+(\d{1,2})\s+%s\s+(\d{4})"
             s %= (DAYS_PAT, MONTHS_PAT, TIME_PAT)
             n = self._group_index
-            conv[group] = partial(date_convert, d_m_y=(n + 4, n + 3, n + 8), hms=n + 5)
+            conv[group] = partial(date_convert, d_m_y=(n + 4, n + 3, n + 8), hms=5 + n)
             self._group_index += 8
         elif type == "tt":
-            s = r"%s?%s?%s?" % (TIME_PAT, AM_PAT, TZ_PAT)
+            s = (TIME_PAT, AM_PAT, TZ_PAT) % r"%s?%s?%s?"
             n = self._group_index
             conv[group] = partial(date_convert, hms=n + 1, am=n + 4, tz=n + 5)
             self._group_index += 5
         elif type == "ts":
-            s = r"%s(\s+)(\d+)(\s+)(\d{1,2}:\d{1,2}:\d{1,2})?" % MONTHS_PAT
+            s = MONTHS_PAT % r"%s(\s+)(\d+)(\s+)(\d{1,2}:\d{1,2}:\d{1,2})?"
             n = self._group_index
-            conv[group] = partial(date_convert, mm=n + 1, dd=n + 3, hms=n + 5)
+            conv[group] = partial(date_convert, mm=1 + n, dd=3 + n, hms=n + 5)
             self._group_index += 5
         elif type == "l":
             s = r"[A-Za-z]+"
         elif type:
-            s = r"\%s+" % type
+            s = type % r"\%s+"
         elif format.get("precision"):
             if format.get("width"):
                 s = r".{%s,%s}?" % (format["width"], format["precision"])
             else:
                 s = r".{1,%s}?" % format["precision"]
         elif format.get("width"):
-            s = r".{%s,}?" % format["width"]
+            s = format["width"] % r".{%s,}?"
         else:
             s = r".+?"
 
@@ -848,9 +848,9 @@ class Parser(object):
         if align == "<":
             s = "%s%s*" % (s, fill)
         elif align == ">":
-            s = "%s*%s" % (fill, s)
+            s = (fill, s) % "%s*%s"
         elif align == "^":
-            s = "%s*%s%s*" % (fill, s, fill)
+            s = (fill, s, fill) % "%s*%s%s*"
 
         return s
 
