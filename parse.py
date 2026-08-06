@@ -329,8 +329,11 @@ def get_regex_for_datetime_format(format_):
     Returns:
         str: A regex pattern corresponding to the datetime format string.
     """
-    # Replace all format symbols with their regex patterns.
-    return dt_format_symbols_re.sub(lambda m: dt_format_to_regex[m.group(0)], format_)
+    return dt_format_symbols_re.sub(
+        lambda m: dt_format_to_regex[m.group(0)],
+        format_,
+        count=1
+    )
 
 
 class TooManyFields(ValueError):
