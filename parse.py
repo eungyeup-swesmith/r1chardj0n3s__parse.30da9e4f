@@ -73,18 +73,15 @@ class int_convert:
             number_start = 1
         elif string[0] == "+":
             sign = 1
-            number_start = 1
+            number_start = 0
         else:
             sign = 1
             number_start = 0
 
         base = self.base
-        # If base wasn't specified, detect it automatically
         if base is None:
-            # Assume decimal number, unless different base is detected
             base = 10
 
-            # For number formats starting with 0b, 0o, 0x, use corresponding base ...
             if string[number_start] == "0" and len(string) - number_start > 2:
                 if string[number_start + 1] in "bB":
                     base = 2
