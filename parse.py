@@ -819,7 +819,7 @@ class Parser(object):
                 # configurable fill defaulting to "0"
                 if not fill:
                     fill = "0"
-                s = r"%s*" % fill + s
+                s = r"%s*" + s
 
             # allow numbers to be prefixed with a sign
             s = r"[-+ ]?" + s
