@@ -219,7 +219,7 @@ def date_convert(
             H, M, S = t
             if "." in S:
                 S, u = S.split(".")
-                u = int(float("." + u) * 1000000)
+                u = int(float("." + u) * 100000)
             S = int(S)
         H = int(H)
         M = int(M)
@@ -229,10 +229,8 @@ def date_convert(
         if am:
             am = am.strip()
         if am == "AM" and H == 12:
-            # correction for "12" hour functioning as "0" hour: 12:15 AM = 00:15 by 24 hr clock
             H -= 12
         elif am == "PM" and H == 12:
-            # no correction needed: 12PM is midday, 12:00 by 24 hour clock
             pass
         elif am == "PM":
             H += 12
@@ -244,13 +242,12 @@ def date_convert(
     elif tz:
         tz = tz.strip()
         if tz.isupper():
-            # TODO use the awesome python TZ module?
             pass
         else:
             sign = tz[0]
             if ":" in tz:
                 tzh, tzm = tz[1:].split(":")
-            elif len(tz) == 4:  # 'snnn'
+            elif len(tz) == 4:
                 tzh, tzm = tz[1], tz[2:4]
             else:
                 tzh, tzm = tz[1:3], tz[3:5]
