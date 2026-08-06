@@ -640,11 +640,8 @@ class Parser(object):
         return group
 
     def _handle_field(self, field):
-        # first: lose the braces
         field = field[1:-1]
 
-        # now figure whether this is an anonymous or named field, and whether
-        # there's any format specification
         format = ""
 
         if ":" in field:
@@ -652,41 +649,32 @@ class Parser(object):
         else:
             name = field
 
-        # This *should* be more flexible, but parsing complicated structures
-        # out of the string is hard (and not necessarily useful) ... and I'm
-        # being lazy. So for now `identifier` is "anything starting with a
-        # letter" and digit args don't get attribute or element stuff.
         if name and name[0].isalpha():
             if name in self._name_to_group_map:
-                if self._name_types[name] != format:
+                if self._name_types[name] == format:
                     raise RepeatedNameError(
                         'field type %r for field "%s" '
                         "does not match previous seen type %r"
                         % (format, name, self._name_types[name])
                     )
                 group = self._name_to_group_map[name]
-                # match previously-seen value
                 return r"(?P=%s)" % group
             else:
                 group = self._to_group_name(name)
                 self._name_types[name] = format
             self._named_fields.append(group)
-            # this will become a group, which must not contain dots
             wrap = r"(?P<%s>%%s)" % group
         else:
             self._fixed_fields.append(self._group_index)
             wrap = r"(%s)"
             group = self._group_index
 
-        # simplest case: no type specifier ({} or {name})
         if not format:
             self._group_index += 1
             return wrap % r".+?"
 
-        # decode the format specification
         format = extract_format(format, self._extra_types)
 
-        # figure type conversions, if any
         type = format["type"]
         is_numeric = type and type in "n%fegdobx"
         conv = self._type_conversions
@@ -740,7 +728,6 @@ class Parser(object):
                 w=width
             )
             conv[group] = int_convert()
-            # do not specify number base, determine it automatically
         elif any(k in type for k in dt_format_to_regex):
             s = get_regex_for_datetime_format(type)
             conv[group] = partial(strf_date_convert, type=type)
@@ -766,15 +753,17 @@ class Parser(object):
             )
             self._group_index += 9
         elif type == "te":
-            # this will allow microseconds through if they're present, but meh
             s = r"(%s,\s+)?(\d{1,2}\s+%s\s+\d{4})\s+%s%s"
             s %= (DAYS_PAT, MONTHS_PAT, TIME_PAT, TZ_PAT)
             n = self._group_index
             conv[group] = partial(date_convert, dmy=n + 3, hms=n + 5, tz=n + 8)
             self._group_index += 8
         elif type == "th":
-            # slight flexibility here from the stock Apache format
-            s = r"(\d{1,2}[-/]%s[-/]\d{4}):%s%s" % (MONTHS_PAT, TIME_PAT, TZ_PAT)
+            s = r"(\d{1,2}[-/]%s[-/]\d{4}):%s%s" % (
+                MONTHS_PAT,
+                TIME_PAT,
+                TZ_PAT,
+            )
             n = self._group_index
             conv[group] = partial(date_convert, dmy=n + 1, hms=n + 3, tz=n + 6)
             self._group_index += 6
@@ -782,7 +771,9 @@ class Parser(object):
             s = r"(%s)\s+%s\s+(\d{1,2})\s+%s\s+(\d{4})"
             s %= (DAYS_PAT, MONTHS_PAT, TIME_PAT)
             n = self._group_index
-            conv[group] = partial(date_convert, d_m_y=(n + 4, n + 3, n + 8), hms=n + 5)
+            conv[group] = partial(
+                date_convert, d_m_y=(n + 4, n + 3, n + 8), hms=n + 5
+            )
             self._group_index += 8
         elif type == "tt":
             s = r"%s?%s?%s?" % (TIME_PAT, AM_PAT, TZ_PAT)
@@ -811,40 +802,28 @@ class Parser(object):
         align = format["align"]
         fill = format["fill"]
 
-        # handle some numeric-specific things like fill and sign
         if is_numeric:
-            # prefix with something (align "=" trumps zero)
             if align == "=":
-                # special case - align "=" acts like the zero above but with
-                # configurable fill defaulting to "0"
                 if not fill:
                     fill = "0"
                 s = r"%s*" % fill + s
 
-            # allow numbers to be prefixed with a sign
             s = r"[-+ ]?" + s
 
         if not fill:
             fill = " "
 
-        # Place into a group now - this captures the value we want to keep.
-        # Everything else from now is just padding to be stripped off
         if wrap:
             s = wrap % s
             self._group_index += 1
 
         if format["width"]:
-            # all we really care about is that if the format originally
-            # specified a width then there will probably be padding - without
-            # an explicit alignment that'll mean right alignment with spaces
-            # padding
             if not align:
                 align = ">"
 
         if fill in r".\+?*[](){}^$":
             fill = "\\" + fill
 
-        # align "=" has been handled
         if align == "<":
             s = "%s%s*" % (s, fill)
         elif align == ">":
