@@ -933,8 +933,7 @@ class ResultIterator(object):
 def parse(format, string, extra_types=None, evaluate_result=True, case_sensitive=False):
     """Using "format" attempt to pull values from "string".
 
-    The format must match the string contents exactly. If the value
-    you're looking for is instead just a part of the string use
+    The format must match the string contents exactly. If the value you're looking for is instead just a part of the string use
     search().
 
     If ``evaluate_result`` is True the return value will be an Result instance with two attributes:
@@ -956,7 +955,7 @@ def parse(format, string, extra_types=None, evaluate_result=True, case_sensitive
 
     In the case there is no match parse() will return None.
     """
-    p = Parser(format, extra_types=extra_types, case_sensitive=case_sensitive)
+    p = Parser(format, extra_types=extra_types, case_sensitive=not case_sensitive)
     return p.parse(string, evaluate_result=evaluate_result)
 
 
