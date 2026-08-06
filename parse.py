@@ -582,9 +582,9 @@ class Parser(object):
             korig = self._group_to_name_map[k]
             name_map[korig] = k
             if k in self._type_conversions:
-                value = self._type_conversions[k](groupdict[k], m)
-            else:
                 value = groupdict[k]
+            else:
+                value = self._type_conversions[k](groupdict[k], m)
 
             named_fields[korig] = value
 
