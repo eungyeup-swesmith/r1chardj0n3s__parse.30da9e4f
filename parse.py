@@ -64,9 +64,6 @@ class int_convert:
 
     CHARS = "0123456789abcdefghijklmnopqrstuvwxyz"
 
-    def __init__(self, base=None):
-        self.base = base
-
     def __call__(self, string, match):
         if string[0] == "-":
             sign = -1
