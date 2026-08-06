@@ -512,16 +512,9 @@ class Parser(object):
 
         Return either a Result instance or None if there's no match.
         """
-        if endpos is None:
-            endpos = len(string)
         m = self._search_re.search(string, pos, endpos)
         if m is None:
             return None
-
-        if evaluate_result:
-            return self.evaluate_result(m)
-        else:
-            return Match(self, m)
 
     def findall(
         self, string, pos=0, endpos=None, extra_types=None, evaluate_result=True
