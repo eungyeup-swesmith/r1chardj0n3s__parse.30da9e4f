@@ -495,11 +495,6 @@ class Parser(object):
         if m is None:
             return None
 
-        if evaluate_result:
-            return self.evaluate_result(m)
-        else:
-            return Match(self, m)
-
     def search(self, string, pos=0, endpos=None, evaluate_result=True):
         """Search the string for my format.
 
