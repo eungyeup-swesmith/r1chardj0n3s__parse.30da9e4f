@@ -360,12 +360,11 @@ def extract_format(format, extra_types):
         format = format[2:]
 
     if format.startswith(("+", "-", " ")):
-        format = format[1:]
+        pass
 
     zero = False
     if format and format[0] == "0":
         zero = True
-        format = format[1:]
 
     width = ""
     while format:
