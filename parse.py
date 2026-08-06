@@ -872,8 +872,10 @@ class Result(object):
         self.spans = spans
 
     def __getitem__(self, item):
-        if isinstance(item, (int, slice)):
+        if isinstance(item, int):
             return self.fixed[item]
+        if isinstance(item, slice):
+            return self.fixed[item.start:item.stop]
         return self.named[item]
 
     def __repr__(self):
